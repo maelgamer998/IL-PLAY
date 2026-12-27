@@ -1,2 +1,598 @@
 <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IL PLAY | Repositório Kodi</title>
+  <meta name="description" content="Repositório oficial IL PLAY para Kodi — filmes, séries e TV em um só lugar." />
+  <link rel="icon" href="addons/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060907;
+      --surface: rgba(14, 21, 17, 0.84);
+      --surface-soft: rgba(10, 15, 12, 0.72);
+      --text: #f3f9f4;
+      --muted: #9cb0a3;
+      --lime: #b7ff00;
+      --green: #00b83e;
+      --red: #ef4444;
+      --border: rgba(183, 255, 0, 0.18);
+      --border-soft: rgba(148, 176, 158, 0.18);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(183, 255, 0, 0.12), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(0, 184, 62, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.6 "Space Grotesk", system-ui, Segoe UI, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scanlines de TV CRT */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.28;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.38) 3px,
+        rgba(0, 0, 0, 0.38) 4px
+      );
+      transition: opacity 0.25s ease;
+    }
+    body.no-crt .scanlines { opacity: 0; }
+
+    /* Efeito de chuvisco ao trocar canal */
+    #staticFlash {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        repeating-radial-gradient(#000 0 0.0001%, #b7ff00 0 0.0002%) 50% 0/2200px 2200px,
+        repeating-conic-gradient(#000 0 0.0001%, #fff 0 0.0002%) 60% 60%/2200px 2200px;
+      background-blend-mode: difference;
+      mix-blend-mode: screen;
+      transition: opacity 0.12s ease;
+    }
+    #staticFlash.active {
+      opacity: 0.35;
+      animation: staticShift 0.2s steps(3) infinite;
+    }
+    @keyframes staticShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-2%, 1%); }
+      100% { transform: translate(2%, -1%); }
+    }
+
+    /* Tela de ligar/desligar TV */
+    #powerScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #000;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #powerScreen.on {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .beam {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #fff 20%, var(--lime) 50%, #fff 80%, transparent);
+      box-shadow: 0 0 28px var(--lime), 0 0 65px var(--green);
+      transform: scaleX(0);
+    }
+    #powerScreen.booting .beam {
+      animation: beamBoot 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes beamBoot {
+      0% { transform: scaleX(0.02) scaleY(1); opacity: 0.3; }
+      40% { transform: scaleX(1) scaleY(1.2); opacity: 1; }
+      75% { transform: scaleX(1) scaleY(30); opacity: 0.85; }
+      100% { transform: scaleX(1.1) scaleY(260); opacity: 0; }
+    }
+    .wake-btn {
+      position: absolute;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(183, 255, 0, 0.55);
+      background: #0a100c;
+      color: var(--lime);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(183, 255, 0, 0.2);
+    }
+    #powerScreen.on .wake-btn,
+    #powerScreen.booting .wake-btn { display: none; }
+
+    /* Container */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Barra superior estilo OSD */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      filter: drop-shadow(0 0 12px rgba(183, 255, 0, 0.35));
+    }
+    .brand strong {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #fff, var(--lime));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .osd-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .clock {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--lime);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(183, 255, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.18s ease, background 0.2s ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--lime);
+      background: rgba(183, 255, 0, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 36px 22px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+    .hero img {
+      width: min(300px, 76vw);
+      height: auto;
+      filter: drop-shadow(0 12px 30px rgba(0, 255, 0, 0.28));
+      animation: floatLogo 4.5s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .hero h1 {
+      margin: 14px 0 4px;
+      font-size: clamp(32px, 6vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--lime), var(--green));
+      color: #061106;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 184, 62, 0.28);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(183, 255, 0, 0.32);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      box-shadow: none;
+    }
+    .btn-ghost:hover {
+      border-color: var(--lime);
+      box-shadow: none;
+    }
+
+    /* Abas estilo canais de TV */
+    .channel-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ch-tab {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .ch-tab:hover { border-color: rgba(183, 255, 0, 0.5); transform: translateY(-1px); }
+    .ch-tab.active {
+      background: linear-gradient(135deg, rgba(183, 255, 0, 0.18), rgba(0, 184, 62, 0.2));
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+    .ch-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* Cards de conteúdo */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: none;
+      animation: panelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.active { display: block; }
+    @keyframes panelIn {
+      0% { opacity: 0; transform: translateY(8px); filter: brightness(1.25); }
+      100% { opacity: 1; transform: translateY(0); filter: brightness(1); }
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--lime);
+    }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+
+    .repo {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .repo input {
+      flex: 1;
+      min-width: 220px;
+      background: #070b08;
+      color: #d9ffe0;
+      border: 1px solid rgba(183, 255, 0, 0.3);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+    }
+    .copy-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--lime);
+      min-height: 18px;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .dl-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dl-card strong { display: block; font-size: 16px; }
+    .dl-card code {
+      display: block;
+      margin-top: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--lime);
+      word-break: break-all;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .steps li { margin-bottom: 6px; }
+
+    .muted {
+      font-size: 14px;
+      color: #8ea195;
+      margin-top: 14px;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 18px 10px 8px;
+      color: #839087;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 28px 16px 22px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="staticFlash" aria-hidden="true"></div>
+
+  <div id="powerScreen" class="booting">
+    <div class="beam"></div>
+    <button class="wake-btn" id="wakeBtn">⏻ LIGAR IL PLAY</button>
+  </div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="addons/logo.png" alt="IL PLAY" />
+        <strong>IL PLAY</strong>
+        <span class="live-pill"><span class="dot"></span>NO AR</span>
+      </div>
+      <div class="osd-actions">
+        <span class="clock" id="tvClock">--:--:--</span>
+        <button class="ctrl-btn" id="crtToggle" title="Alternar efeito CRT">📺 CRT</button>
+        <button class="ctrl-btn" id="powerBtn" title="Desligar TV">⏻</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img src="addons/logo.png" alt="IL PLAY" />
+      <h1>IL PLAY</h1>
+      <p>Repositório oficial para Kodi — filmes, séries e muito mais</p>
+      <div class="cta-group">
+        <a class="btn" href="addons/repository.ilplay.zip" download>📥 Baixar repositório</a>
+        <a class="btn btn-ghost" href="addons/plugin.video.ilplay-2.1.4.zip" download>🎬 Baixar addon v2.1.4</a>
+      </div>
+    </section>
+
+    <nav class="channel-bar" aria-label="Canais">
+      <button class="ch-tab active" data-ch="1"><span class="ch-code">CH 01</span> Adicionar no Kodi</button>
+      <button class="ch-tab" data-ch="2"><span class="ch-code">CH 02</span> Arquivos do repositório</button>
+      <button class="ch-tab" data-ch="3"><span class="ch-code">CH 03</span> Como instalar</button>
+    </nav>
+
+    <section class="card active" data-panel="1">
+      <h2>Adicionar no Kodi</h2>
+      <p>Use o endereço abaixo como origem de mídia no Kodi para instalar o repositório IL PLAY.</p>
+      <div class="repo">
+        <input id="url" readonly value="https://maelgamer998.github.io/IL-PLAY" />
+        <button class="btn" id="copyBtn" onclick="copiarEndereco()">Copiar endereço</button>
+      </div>
+      <div class="copy-msg" id="copyMsg"></div>
+    </section>
+
+    <section class="card" data-panel="2">
+      <h2>Arquivos do repositório</h2>
+      <p>Catálogos separados para versões antigas e atuais do Kodi. O repositório disponibiliza o addon IL PLAY e seus metadados.</p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <strong>Repositório IL PLAY</strong>
+            <code>addons/repository.ilplay.zip</code>
+          </div>
+          <a class="btn" href="addons/repository.ilplay.zip" download>Baixar</a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <strong>Addon IL PLAY v2.1.4</strong>
+            <code>addons/plugin.video.ilplay-2.1.4.zip</code>
+          </div>
+          <a class="btn btn-ghost" href="addons/plugin.video.ilplay-2.1.4.zip" download>Baixar</a>
+        </div>
+      </div>
+      <p class="muted">Projeto IL PLAY · IL Web Studio</p>
+    </section>
+
+    <section class="card" data-panel="3">
+      <h2>Como instalar no Kodi</h2>
+      <ol class="steps">
+        <li>Abra o Kodi e vá em <strong>Configurações → Gestor de arquivos → Adicionar fonte</strong>.</li>
+        <li>Cole o endereço <code>https://maelgamer998.github.io/IL-PLAY</code> e dê o nome <strong>IL PLAY</strong>.</li>
+        <li>Volte para <strong>Add-ons → Instalar a partir de um arquivo zip</strong>.</li>
+        <li>Selecione a fonte <strong>IL PLAY</strong> e instale <code>repository.ilplay.zip</code>.</li>
+        <li>Depois, vá em <strong>Instalar do repositório → IL PLAY</strong> e instale o addon de vídeo.</li>
+      </ol>
+    </section>
+
+    <footer>© 2026 IL PLAY · Repositório Kodi · IL Web Studio</footer>
+  </main>
+
+  <script>
+    // Abertura e botão de energia da TV
+    const powerScreen = document.getElementById("powerScreen");
+    setTimeout(() => {
+      powerScreen.classList.remove("booting");
+      powerScreen.classList.add("on");
+    }, 850);
+
+    document.getElementById("powerBtn").addEventListener("click", () => {
+      powerScreen.classList.remove("on");
+    });
+
+    document.getElementById("wakeBtn").addEventListener("click", () => {
+      powerScreen.classList.add("booting");
+      setTimeout(() => {
+        powerScreen.classList.remove("booting");
+        powerScreen.classList.add("on");
+      }, 850);
+    });
+
+    // Relógio OSD
+    function updateClock() {
+      document.getElementById("tvClock").textContent = new Date().toLocaleTimeString("pt-BR");
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Alternar efeito CRT
+    document.getElementById("crtToggle").addEventListener("click", () => {
+      document.body.classList.toggle("no-crt");
+    });
+
+    // Troca de canais com chuvisco
+    const staticFlash = document.getElementById("staticFlash");
+    let currentCh = 1;
+    function switchChannel(ch) {
+      if (ch === currentCh) return;
+      currentCh = ch;
+      staticFlash.classList.add("active");
+      setTimeout(() => staticFlash.classList.remove("active"), 180);
+
+      document.querySelectorAll(".ch-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.ch) === ch);
+      });
+      document.querySelectorAll(".card").forEach(panel => {
+        panel.classList.toggle("active", Number(panel.dataset.panel) === ch);
+      });
+    }
+
+    document.querySelectorAll(".ch-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchChannel(Number(tab.dataset.ch)));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") switchChannel(currentCh === 3 ? 1 : currentCh + 1);
+      if (e.key === "ArrowLeft") switchChannel(currentCh === 1 ? 3 : currentCh - 1);
+    });
+
+    // Copiar endereço
+    function copiarEndereco() {
+      const value = document.getElementById("url").value;
+      const btn = document.getElementById("copyBtn");
+      const msg = document.getElementById("copyMsg");
+      navigator.clipboard.writeText(value).then(() => {
+        btn.textContent = "Copiado!";
+        msg.textContent = "✓ Endereço copiado para a área de transferência.";
+        setTimeout(() => {
+          btn.textContent = "Copiar endereço";
+          msg.textContent = "";
+        }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>
+<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IL PLAY | Repositório Kodi</title><meta name="description" content="Repositório oficial IL PLAY para Kodi."><link rel="icon" href="addons/logo.png"><style>*{box-sizing:border-box}body{margin:0;background:#090d0b;color:#f5f7f5;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px}.hero{text-align:center;padding:55px 20px 35px}.hero img{width:min(340px,80vw);height:auto;filter:drop-shadow(0 12px 30px #00ff0040)}h1{margin:14px 0 4px;font-size:clamp(30px,6vw,48px)}p{color:#b9c3bd}.card{background:#121916;border:1px solid #26372c;border-radius:18px;padding:24px;margin:18px 0}.btn{display:inline-block;background:linear-gradient(135deg,#b7ff00,#00b83e);color:#071007;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:12px;margin:8px 8px 0 0}.repo{display:flex;gap:10px;flex-wrap:wrap}.repo input{flex:1;min-width:240px;background:#080d0a;color:#d9ffe0;border:1px solid #314b39;border-radius:10px;padding:12px}button{cursor:pointer;border:0}.muted{font-size:14px;color:#94a49a}footer{text-align:center;padding:24px;color:#839087}</style></head><body><main class="wrap"><header class="hero"><img src="addons/logo.png" alt="IL PLAY"><h1>IL PLAY</h1><p>Repositório oficial para Kodi</p><a class="btn" href="addons/repository.ilplay.zip" download>Baixar repositório</a><a class="btn" href="addons/plugin.video.ilplay-2.1.4.zip" download>Baixar addon IL PLAY</a></header><section class="card"><h2>Adicionar no Kodi</h2><p>Use o endereço abaixo como origem de mídia no Kodi para instalar o repositório IL PLAY.</p><div class="repo"><input id="url" readonly value="https://maelgamer998.github.io/IL-PLAY"><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('url').value).then(()=>this.textContent='Copiado!')">Copiar endereço</button></div></section><section class="card"><h2>Arquivos do repositório</h2><p>Catálogos separados para versões antigas e atuais do Kodi. O repositório disponibiliza o addon IL PLAY e seus metadados.</p><p class="muted">Projeto IL PLAY · IL Web Studio</p></section><footer>© 2026 IL PLAY · Repositório Kodi</footer></main></body></html>
