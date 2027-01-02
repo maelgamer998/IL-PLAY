@@ -33,7 +33,7 @@
       <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
       <description lang="pt_br">Fonte oficial para instalação e atualização do complemento IL PLAY.</description>
       <platform>all</platform>
-      <assets><icon>logo.png</icon><fanart>fanart.png</fanart></assets>
+      <assets><icon>logo.png</icon><fanart>fanart.jpg</fanart></assets>
       <news>Versão 1.0.0 — repositório IL PLAY.</news>
     </extension>
   </addon>
