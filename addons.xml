@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-  <addon id="plugin.video.ilplay" name="[B][COLOR magenta]IL PLAY[/COLOR][/B]" version="2.5.0" provider-name="IL PLAY)">
+  <addon id="plugin.video.ilplay" name="[B][COLOR magenta]IL PLAY[/COLOR][/B]" version="2.5.0" provider-name="IL PLAY">
     <requires>
       <import addon="script.module.six" />
       <import addon="script.module.kodi-six" />
@@ -31,7 +31,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
       <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
-      <description lang="pt_br">Catálogo e metadados publicados no GitHub Pages; pacotes de instalação distribuídos pelo servidor IL PLAY.</description>
+      <description lang="pt_br">Catálogo e pacotes publicados no GitHub Pages.</description>
       <disclaimer lang="pt_br">Use somente conteúdos para os quais você tenha autorização de acesso.</disclaimer>
       <platform>all</platform>
       <license>MIT</license>
