@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="repository.ilplay" name="IL PLAY - Repositório" version="1.0.1" provider-name="IL PLAY">
-    <extension point="xbmc.addon.repository" name="IL PLAY - Repositório">
-        <dir>
-            <info compressed="false">https://maelgamer998.github.io/IL-PLAY/addons.xml</info>
-            <checksum>https://maelgamer998.github.io/IL-PLAY/addons.xml.md5</checksum>
-            <datadir zip="true">https://ilplay.freedev.app/</datadir>
-        </dir>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
-        <description lang="pt_br">Catálogo e metadados publicados no GitHub Pages; pacotes de instalação distribuídos pelo servidor IL PLAY.</description>
-        <disclaimer lang="pt_br">Use somente conteúdos para os quais você tenha autorização de acesso.</disclaimer>
-        <platform>all</platform>
-        <license>MIT</license>
-    </extension>
+  <extension point="xbmc.addon.repository" name="IL PLAY - Repositório">
+    <dir>
+      <info compressed="false">https://maelgamer998.github.io/IL-PLAY/addons.xml</info>
+      <checksum>https://maelgamer998.github.io/IL-PLAY/addons.xml.md5</checksum>
+      <datadir zip="true">https://maelgamer998.github.io/IL-PLAY/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
+    <description lang="pt_br">Repositório do IL PLAY. Catálogo e pacotes publicados no GitHub Pages.</description>
+    <disclaimer lang="pt_br">Use somente conteúdos para os quais você tenha autorização de acesso.</disclaimer>
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
 </addon>
