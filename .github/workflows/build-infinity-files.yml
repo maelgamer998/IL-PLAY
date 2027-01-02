@@ -1,0 +1,51 @@
+name: Build InfinityFree package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugin.video.ilplay/**'
+      - 'repository.ilplay/**'
+      - 'addons.xml'
+      - 'addons.xml.md5'
+      - '.github/workflows/build-infinity-files.yml'
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble htdocs files
+        run: |
+          mkdir -p output/htdocs/plugin.video.ilplay output/htdocs/repository.ilplay
+          cp addons.xml addons.xml.md5 output/htdocs/
+          cp plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip output/htdocs/plugin.video.ilplay/
+          cp repository.ilplay/addon.xml output/repository-addon.xml
+          mkdir -p repository-build/repository.ilplay
+          cp repository.ilplay/addon.xml repository-build/repository.ilplay/addon.xml
+          cp repository.ilplay/icon.png repository-build/repository.ilplay/icon.png
+          cp repository.ilplay/fanart.jpg repository-build/repository.ilplay/fanart.jpg
+          cd repository-build && zip -qr ../output/htdocs/repository.ilplay/repository.ilplay-1.0.1.zip repository.ilplay
+          cd ..
+          cat > output/LEIA-ANTES.txt <<'EOF'
+          IL PLAY — ARQUIVOS PARA INFINITYFREE
+          
+          Envie TODO o conteúdo da pasta htdocs deste pacote para a pasta htdocs da sua hospedagem.
+          A estrutura final deve ficar:
+          htdocs/
+            addons.xml
+            addons.xml.md5
+            plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip
+            repository.ilplay/repository.ilplay-1.0.1.zip
+          
+          O catálogo e o checksum apontam para o GitHub Pages:
+          https://maelgamer998.github.io/IL-PLAY/
+          
+          O servidor InfinityFree hospeda os ZIPs. O Kodi precisa conseguir baixar os ZIPs diretamente, sem tela anti-robô JavaScript.
+          EOF
+          cd output && zip -qr ../IL-PLAY-INFINITYFREE.zip htdocs LEIA-ANTES.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IL-PLAY-INFINITYFREE
+          path: IL-PLAY-INFINITYFREE.zip
+          if-no-files-found: error
+          retention-days: 14
