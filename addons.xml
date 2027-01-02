@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-  <addon id="plugin.video.ilplay" name="[B][COLOR magenta]IL PLAY[/COLOR][/B]" version="2.5.0" provider-name="IL PLAY (baseado no Brazuca Play)">
+  <addon id="plugin.video.ilplay" name="[B][COLOR magenta]IL PLAY[/COLOR][/B]" version="2.5.0" provider-name="IL PLAY)">
     <requires>
       <import addon="script.module.six" />
       <import addon="script.module.kodi-six" />
@@ -26,7 +26,7 @@
       <dir>
         <info compressed="false">https://maelgamer998.github.io/IL-PLAY/addons.xml</info>
         <checksum>https://maelgamer998.github.io/IL-PLAY/addons.xml.md5</checksum>
-        <datadir zip="true">https://ilplay.freedev.app/</datadir>
+        <datadir zip="true">https://maelgamer998.github.io/IL-PLAY/</datadir>
       </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
