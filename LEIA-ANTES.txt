@@ -1,14 +1,29 @@
-IL PLAY — REPOSITÓRIO KODI
+IL PLAY — DISTRIBUIÇÃO HÍBRIDA (GITHUB + INFINITYFREE)
 
-Este repositório mantém o site IL PLAY (index.html) e os arquivos de distribuição do complemento Kodi.
+PAPÉIS
+- GitHub Pages: publica index.html, addons.xml e addons.xml.md5.
+- InfinityFree: hospeda os ZIPs de instalação e os arquivos do servidor.
 
-ENDEREÇO DO REPOSITÓRIO KODI
+ENDEREÇO DA CENTRAL
 https://maelgamer998.github.io/IL-PLAY/
 
-ARQUIVO DO COMPLEMENTO
-plugin.video.ilplay-2.5.0.zip
+ENDEREÇO DO SERVIDOR DE ARQUIVOS
+https://ilplay.freedev.app/
 
-IMPORTANTE
-O ZIP do complemento contém os arquivos executáveis e recursos (ícone, fanart e imagens). Faça upload desse ZIP na raiz deste repositório, sem renomeá-lo.
-Não apague nem substitua index.html.
-O addons.xml e addons.xml.md5 ficam na raiz e devem permanecer sincronizados.
+ESTRUTURA OBRIGATÓRIA NO INFINITYFREE (htdocs)
+htdocs/
+├── addons.xml
+├── repository.ilplay/
+│   └── repository.ilplay-1.0.0.zip
+└── plugin.video.ilplay/
+    └── plugin.video.ilplay-2.5.0.zip
+
+O arquivo repository.ilplay-1.0.0.zip deve conter a pasta repository.ilplay/ com addon.xml e a versão 1.0.1 (ou, se ainda estiver usando a versão 1.0.0, gere/instale o ZIP atualizado antes de distribuir).
+O complemento deve permanecer em plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip.
+
+ATENÇÃO SOBRE A PROTEÇÃO ANTI-ROBÔ
+A listagem do GitHub não remove a proteção do InfinityFree. O Kodi precisa conseguir baixar diretamente cada URL de ZIP. Teste os dois links de ZIP no próprio Kodi. Se o InfinityFree entregar uma página JavaScript anti-robô em vez do arquivo ZIP, a atualização/instalação pelo repositório não funcionará, mesmo com os metadados no GitHub.
+
+METADADOS
+O addons.xml do GitHub aponta o datadir zip=true para https://ilplay.freedev.app/.
+Assim, o Kodi procura os pacotes dentro das pastas com o ID do complemento.
