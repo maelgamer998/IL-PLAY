@@ -1,0 +1,14 @@
+IL PLAY — REPOSITÓRIO KODI
+
+Este repositório mantém o site IL PLAY (index.html) e os arquivos de distribuição do complemento Kodi.
+
+ENDEREÇO DO REPOSITÓRIO KODI
+https://maelgamer998.github.io/IL-PLAY/
+
+ARQUIVO DO COMPLEMENTO
+plugin.video.ilplay-2.5.0.zip
+
+IMPORTANTE
+O ZIP do complemento contém os arquivos executáveis e recursos (ícone, fanart e imagens). Faça upload desse ZIP na raiz deste repositório, sem renomeá-lo.
+Não apague nem substitua index.html.
+O addons.xml e addons.xml.md5 ficam na raiz e devem permanecer sincronizados.
