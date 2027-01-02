@@ -21,20 +21,20 @@
       <news>Versão 2.5.0 — personalização IL PLAY.</news>
     </extension>
   </addon>
-  <addon id="repository.ilplay" name="IL PLAY - Repositório" version="1.0.0" provider-name="IL PLAY">
+  <addon id="repository.ilplay" name="IL PLAY - Repositório" version="1.0.1" provider-name="IL PLAY">
     <extension point="xbmc.addon.repository" name="IL PLAY - Repositório">
       <dir>
         <info compressed="false">https://maelgamer998.github.io/IL-PLAY/addons.xml</info>
         <checksum>https://maelgamer998.github.io/IL-PLAY/addons.xml.md5</checksum>
-        <datadir zip="true">https://maelgamer998.github.io/IL-PLAY/</datadir>
+        <datadir zip="true">https://ilplay.freedev.app/</datadir>
       </dir>
     </extension>
     <extension point="xbmc.addon.metadata">
       <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
-      <description lang="pt_br">Fonte oficial para instalação e atualização do complemento IL PLAY.</description>
+      <description lang="pt_br">Catálogo e metadados publicados no GitHub Pages; pacotes de instalação distribuídos pelo servidor IL PLAY.</description>
+      <disclaimer lang="pt_br">Use somente conteúdos para os quais você tenha autorização de acesso.</disclaimer>
       <platform>all</platform>
-      <assets><icon>logo.png</icon><fanart>fanart.jpg</fanart></assets>
-      <news>Versão 1.0.0 — repositório IL PLAY.</news>
+      <license>MIT</license>
     </extension>
   </addon>
 </addons>
