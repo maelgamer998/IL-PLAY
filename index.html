@@ -1,26 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IL PLAY - Repositório</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<style>body{font-family:Arial,sans-serif;background:#101116;color:#eee;margin:0;padding:28px}main{max-width:760px;margin:25px auto;background:#1b1d25;border:1px solid #343744;border-radius:14px;padding:28px}header{display:flex;align-items:center;gap:16px;margin-bottom:20px}header img{width:76px;height:76px;object-fit:contain}h1{margin:0}p{color:#aeb3c2}a{color:#73aaff}pre{background:#11141c;padding:18px;border-radius:8px;line-height:2;white-space:pre-wrap}hr{border:0;border-top:1px solid #343744}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101510">
+<title>IL PLAY — Central de arquivos</title>
+<link rel="icon" type="image/png" href="https://ilplay.freedev.app/favicon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1d2a1c 0,#101510 58%);color:#f4f7f4;font:16px Arial,sans-serif;padding:28px 16px;display:grid;place-items:center}.wrap{width:min(680px,100%);background:#19221a;border:1px solid #344434;border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 18px 60px #0007}.brand{display:flex;align-items:center;gap:16px;margin-bottom:24px}.brand img{width:76px;height:76px;object-fit:contain;border-radius:16px}.brand h1{margin:0;color:#b7ff00;font-size:clamp(28px,6vw,40px);letter-spacing:1px}.brand p{margin:6px 0 0;color:#b9c5ba}.intro{color:#cbd5cb;line-height:1.6;margin:0 0 22px}.section{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#94a794;margin:24px 0 10px}.item{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0;padding:17px 18px;border-radius:11px;background:#0d130e;border:1px solid #354535;color:#b7ff00;text-decoration:none;font-weight:700;transition:.18s}.item:hover{background:#243323;border-color:#b7ff00;transform:translateY(-1px)}.item small{display:block;color:#aab7aa;font-size:12px;font-weight:400;margin-top:6px}.arrow{font-size:22px;color:#b7ff00}.note{margin-top:22px;padding:14px 16px;border-left:3px solid #b7ff00;background:#111a12;color:#b9c5ba;font-size:13px;line-height:1.55}footer{margin-top:25px;color:#829082;font-size:12px;text-align:center}code{color:#d8ff8a;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-<main>
-<header><img src="logo.png" alt="IL PLAY"><div><h1>IL PLAY</h1><p>Repositório oficial de complementos Kodi</p></div></header>
-<hr>
-<h2>Arquivos disponíveis</h2>
-<pre>
-<a href="./">../</a>
-<a href="addons.xml">addons.xml</a>
-<a href="addons.xml.md5">addons.xml.md5</a>
-<a href="plugin.video.ilplay/">plugin.video.ilplay/</a>
-<a href="repository.ilplay/">repository.ilplay/</a>
-</pre>
-<hr>
-<small>IL PLAY · Repositório Kodi</small>
+<main class="wrap">
+<header class="brand">
+<img src="https://ilplay.freedev.app/logo.png" alt="Logo IL PLAY">
+<div><h1>IL PLAY</h1><p>Central oficial de arquivos</p></div>
+</header>
+<p class="intro">Bem-vindo à central de distribuição do IL PLAY. Esta página é publicada pelo GitHub Pages; os pacotes e arquivos de instalação ficam hospedados no servidor de downloads.</p>
+<div class="section">Instalação no Kodi</div>
+<a class="item" href="https://ilplay.freedev.app/repository.ilplay/repository.ilplay-1.0.0.zip"><span>Repositório IL PLAY<small>repository.ilplay-1.0.0.zip · Instalação recomendada</small></span><span class="arrow">↓</span></a>
+<a class="item" href="https://ilplay.freedev.app/plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip"><span>Complemento IL PLAY<small>plugin.video.ilplay-2.5.0.zip · Instalação manual</small></span><span class="arrow">↓</span></a>
+<div class="section">Metadados do repositório</div>
+<a class="item" href="./addons.xml"><span>addons.xml<small>Catálogo de complementos do Kodi</small></span><span class="arrow">↗</span></a>
+<a class="item" href="./addons.xml.md5"><span>addons.xml.md5<small>Verificação de integridade do catálogo</small></span><span class="arrow">↗</span></a>
+<div class="note"><strong>Hospedagem dividida:</strong> GitHub Pages publica esta listagem e os metadados. Os arquivos ZIP são entregues por <code>ilplay.freedev.app</code>. Se um download direto apresentar uma página de verificação anti-robô, o Kodi poderá não conseguir baixá-lo.</div>
+<footer>IL PLAY · Projeto independente · Preserve os créditos do projeto-base.</footer>
 </main>
 </body>
 </html>
