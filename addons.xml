@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.ilplay" name="[B][COLOR magenta]IL PLAY[/COLOR][/B]" version="2.5.0" provider-name="IL PLAY (baseado no Brazuca Play)">
+    <requires>
+        <import addon="script.module.six" />
+        <import addon="script.module.kodi-six" />
+        <import addon="script.module.requests" />
+        <import addon="script.module.simplejson" />
+        <import addon="inputstream.ffmpegdirect" optional="true" />
+        <import addon="script.module.inputstreamhelper" optional="true" />
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="pt_br">IL PLAY — TV, filmes, séries e entretenimento.</summary>
+        <description lang="pt_br">IL PLAY é uma personalização autorizada baseada no complemento Brazuca Play Matrix. O complemento agrega e organiza links externos; não hospeda nem vende conteúdo ou IPTV. Os direitos e créditos do projeto-base permanecem com seus respectivos autores.</description>
+        <disclaimer lang="pt_br">A disponibilidade dos links externos depende de seus respectivos provedores. Respeite os direitos autorais e as leis aplicáveis.</disclaimer>
+        <platform>all</platform>
+        <license>Conforme os termos de autorização do projeto-base.</license>
+        <reuselanguageinvoker>true</reuselanguageinvoker>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshots/home.jpg</screenshot>
+            <screenshot>resources/screenshots/movies.jpg</screenshot>
+            <screenshot>resources/screenshots/series.jpg</screenshot>
+        </assets>
+        <news>Versão 2.5.0 — personalização IL PLAY baseada no Brazuca Play Matrix.</news>
+    </extension>
+</addon>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.ilplay" name="IL PLAY - Repositório" version="1.0.0" provider-name="IL PLAY">
+    <extension point="xbmc.addon.repository" name="IL PLAY - Repositório">
+        <dir>
+            <info compressed="false">https://maelgamer998.github.io/IL-PLAY/addons.xml</info>
+            <checksum>https://maelgamer998.github.io/IL-PLAY/addons.xml.md5</checksum>
+            <datadir zip="true">https://maelgamer998.github.io/IL-PLAY/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="pt_br">Repositório oficial do IL PLAY.</summary>
+        <description lang="pt_br">Fonte oficial para instalação e atualização do complemento IL PLAY.</description>
+        <disclaimer lang="pt_br">Use somente conteúdos para os quais você tenha autorização de acesso.</disclaimer>
+        <platform>all</platform>
+        <license>MIT</license>
+    </extension>
+</addon>
+</addons>
