@@ -8,6 +8,7 @@ on:
       - 'addons.xml'
       - 'addons.xml.md5'
       - '.github/workflows/build-infinity-files.yml'
+      - 'LEIA-ANTES.txt'
   workflow_dispatch:
 jobs:
   package:
