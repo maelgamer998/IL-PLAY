@@ -3,27 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Central oficial de downloads e instalação do IL PLAY para Kodi.">
-<title>IL PLAY | Central Kodi</title>
-<link rel="icon" href="repository.ilplay/icon.png">
+<title>IL PLAY - Arquivos</title>
 <style>
-:root{color-scheme:dark;--bg:#070b09;--panel:#111a15;--line:#293b2d;--lime:#b7ff00;--green:#00b83e;--muted:#aab8ad}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24451d 0,transparent 48%),var(--bg);color:#f5f8f5;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
-main{max-width:1050px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:#101812eF;border:1px solid var(--line);border-radius:16px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;object-fit:contain}.brand strong{letter-spacing:.12em}.tag{font-size:12px;color:var(--lime);border:1px solid #48612e;padding:4px 10px;border-radius:30px}
-.hero{text-align:center;margin:22px 0;padding:42px 22px;background:linear-gradient(145deg,#142219ed,#0d130fee),url('repository.ilplay/fanart.jpg') center/cover;border:1px solid var(--line);border-radius:24px}.hero img{width:min(240px,65vw);max-height:155px;object-fit:contain;filter:drop-shadow(0 10px 30px #00b83e40)}h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:15px 0 5px}p{color:var(--muted);margin:8px 0 18px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:750;color:#071006;background:linear-gradient(135deg,var(--lime),var(--green));cursor:pointer}.btn.alt{color:#f4f8f4;background:#17231b;border-color:#35483a}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}.panel h2{margin:0 0 6px;color:var(--lime);font-size:21px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.file{padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b120d}.file code{display:block;color:var(--lime);font-size:12px;overflow-wrap:anywhere;margin:8px 0 14px}.steps{color:var(--muted);padding-left:22px}.steps li{margin:8px 0}.notice{border-left:3px solid var(--lime);padding:10px 14px;background:#172219;border-radius:8px;color:#dce9dd}.address{display:flex;gap:10px;flex-wrap:wrap}.address input{flex:1;min-width:240px;padding:13px;border-radius:10px;border:1px solid #42583e;background:#070c08;color:#dfffdc}footer{text-align:center;color:#829187;padding:24px 8px;font-size:13px}
-@media(max-width:600px){main{padding:13px}.hero{padding:30px 14px}.top{padding:10px 12px}.btn{width:100%}}
-</style></head>
-<body><main>
-<header class="top"><div class="brand"><img src="repository.ilplay/icon.png" alt="IL PLAY"><strong>IL PLAY</strong></div><span class="tag">REPOSITÓRIO KODI</span></header>
-<section class="hero"><img src="repository.ilplay/icon.png" alt="Logo IL PLAY"><h1>IL PLAY</h1><p>Seu entretenimento, organizado em um só lugar.</p><div class="actions"><a class="btn" href="repository.ilplay/repository.ilplay-1.0.0.zip">Instalar repositório</a><a class="btn alt" href="plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip">Baixar complemento v2.5.0</a></div></section>
-<section class="panel"><h2>Downloads oficiais</h2><p>Use os links abaixo para baixar os arquivos ZIP. O Kodi instala primeiro o repositório e, por ele, encontra as atualizações do complemento.</p><div class="grid">
-<div class="file"><strong>1. Repositório IL PLAY</strong><code>repository.ilplay-1.0.0.zip</code><a class="btn" href="repository.ilplay/repository.ilplay-1.0.0.zip">Baixar ZIP</a></div>
-<div class="file"><strong>2. Complemento IL PLAY</strong><code>plugin.video.ilplay-2.5.0.zip</code><a class="btn alt" href="plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip">Baixar ZIP</a></div>
-<div class="file"><strong>Catálogo Kodi</strong><code>addons.xml</code><a class="btn alt" href="addons.xml">Abrir catálogo</a></div>
-</div></section>
-<section class="panel"><h2>Como instalar no Kodi</h2><ol class="steps"><li>Baixe o arquivo <b>repository.ilplay-1.0.0.zip</b> pelo botão acima e salve em uma pasta acessível pelo Kodi.</li><li>No Kodi, ative <b>Configurações → Sistema → Add-ons → Fontes desconhecidas</b>.</li><li>Acesse <b>Add-ons → Instalar a partir de um arquivo ZIP</b> e selecione o ZIP do repositório que você baixou.</li><li>Abra <b>Instalar do repositório → IL PLAY - Repositório</b> e instale o complemento IL PLAY.</li></ol>
-<div class="notice">Importante: não adicione a página inicial deste site como origem de mídia esperando uma lista de arquivos. O GitHub Pages entrega esta página HTML, não uma listagem de diretório compatível com o navegador de arquivos do Kodi. Use o ZIP de instalação acima.</div></section>
-<section class="panel"><h2>Endereço do catálogo</h2><p>Este é o endereço utilizado internamente pelo repositório para consultar as versões publicadas:</p><div class="address"><input id="repoUrl" readonly value="https://maelgamer998.github.io/IL-PLAY/addons.xml"><button class="btn" id="copy">Copiar endereço</button></div><p id="copyMsg" aria-live="polite"></p></section>
-<footer>© 2027 IL PLAY · Central oficial de downloads Kodi</footer></main>
-<script>document.getElementById('copy').addEventListener('click',async()=>{const input=document.getElementById('repoUrl');try{await navigator.clipboard.writeText(input.value);document.getElementById('copyMsg').textContent='Endereço copiado!';}catch(e){input.select();document.execCommand('copy');document.getElementById('copyMsg').textContent='Endereço selecionado para cópia.';}});</script>
-</body></html>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101510;color:#f4f7f4;font:16px Arial,sans-serif;display:grid;place-items:center;padding:20px}.wrap{width:min(560px,100%);background:#19221a;border:1px solid #344434;border-radius:14px;padding:28px}h1{margin:0 0 8px;color:#b7ff00}p{color:#b9c5ba;margin:0 0 24px}.file{display:block;margin:12px 0;padding:17px 18px;border-radius:9px;background:#0d130e;border:1px solid #354535;color:#b7ff00;text-decoration:none;font-weight:bold}.file:hover{background:#243323;border-color:#b7ff00}.small{display:block;color:#aab7aa;font-size:12px;font-weight:normal;margin-top:6px}footer{margin-top:22px;color:#829082;font-size:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>IL PLAY</h1>
+<p>Arquivos oficiais para instalação no Kodi.</p>
+<a class="file" href="repository.ilplay/repository.ilplay-1.0.0.zip">Baixar Repositório IL PLAY <span class="small">repository.ilplay-1.0.0.zip</span></a>
+<a class="file" href="plugin.video.ilplay/plugin.video.ilplay-2.5.0.zip">Baixar Complemento IL PLAY <span class="small">plugin.video.ilplay-2.5.0.zip</span></a>
+<footer>IL PLAY · Downloads</footer>
+</main>
+</body>
+</html>
